@@ -91,7 +91,19 @@
   .ch-name{font-size:12px;color:var(--text);margin-top:4px;line-height:1.3;}
   .ch-count{font-family:var(--mono);color:var(--dim);font-size:10px;margin-top:6px;}
 
-  .btn{
+  .btn-home{
+    font-family:var(--mono);
+    font-size:12px;
+    padding:8px 14px;
+    border-radius:8px;
+    border:1px solid var(--line);
+    background:transparent;
+    color:var(--dim);
+    cursor:pointer;
+    white-space:nowrap;
+    transition:border-color .12s ease, color .12s ease;
+  }
+  .btn-home:hover{border-color:var(--cyan); color:var(--cyan);}
     font-family:var(--sans);
     font-weight:600;
     font-size:14px;
@@ -401,6 +413,31 @@ const TL_BANK = [
  {ch:"07", q:"Nêu cách phân loại thiết bị ngoại vi theo chức năng.", a:"1) Human readable: phục vụ giao tiếp người-máy (màn hình, bàn phím, máy in). 2) Machine readable: giao tiếp với thiết bị khác (đĩa từ, sensor). 3) Communication: giao tiếp với thiết bị ở xa (modem, NIC)."},
  {ch:"07", q:"Nêu nhược điểm của kỹ thuật Programmed I/O.", a:"Processor phải chờ quá lâu và liên tục lặp lại việc kiểm tra trạng thái của I/O module, làm giảm hiệu suất hệ thống."},
  {ch:"07", q:"Nêu ưu và nhược điểm của Interrupt-driven I/O.", a:"Ưu điểm: hiệu quả hơn Programmed I/O vì giảm thời gian chờ. Nhược điểm: vẫn tốn nhiều thời gian CPU vì mỗi từ dữ liệu vẫn phải đi qua processor giữa bộ nhớ và I/O module."},
+
+ // --- Bổ sung các câu còn thiếu từ file gốc ---
+ {ch:"01", q:"Nêu tên và mô tả ngắn gọn các thành phần cấu trúc chính của một máy tính (toàn hệ thống, không chỉ riêng processor).", a:"1) CPU: xử lý trung tâm (ALU, CU, Registers). 2) Bộ nhớ: RAM (tạm thời), ROM (cố định), bộ nhớ phụ (HDD/SSD lưu lâu dài). 3) Thiết bị nhập: bàn phím, chuột, máy quét... 4) Thiết bị xuất: màn hình, máy in, loa... 5) Bus hệ thống: Data Bus, Address Bus, Control Bus. 6) Thiết bị mạng: NIC, router, modem. 7) Thiết bị ngoại vi khác: ổ đĩa ngoài, webcam."},
+ {ch:"02", q:"Trong máy tính von Neumann, chức năng của thanh ghi lệnh IR (Instruction Register) là gì?", a:"Chứa 8 bit opcode chỉ ra phép toán đang thực thi."},
+ {ch:"02", q:"Trong máy tính von Neumann, chức năng của Instruction Buffer Register (IBR) là gì?", a:"Dùng để chứa tạm thời lệnh bên phải (right-hand instruction) từ một word của bộ nhớ, trong khi chờ xử lý."},
+ {ch:"02", q:"Trong máy tính von Neumann, chức năng của Program Counter (PC) là gì?", a:"Chứa địa chỉ của cặp lệnh kế tiếp (next pair-instruction) được đọc vào từ bộ nhớ."},
+ {ch:"02", q:"Trong máy tính von Neumann, chức năng của Accumulator (AC) và Multiplier Quotient (MQ) là gì?", a:"AC (Accumulator): lưu trữ kết quả trung gian của các phép toán số học và logic. MQ (Multiplier Quotient): lưu trữ toán hạng và kết quả của các phép nhân, chia."},
+ {ch:"02", q:"Trong máy tính von Neumann, chức năng của I/O Address Register (I/O AR) là gì?", a:"Lưu trữ địa chỉ của thiết bị nhập/xuất được sử dụng trong thao tác nhập hoặc xuất dữ liệu."},
+ {ch:"02", q:"Trong máy tính von Neumann, chức năng của I/O Buffer Register (I/O BR) là gì?", a:"Lưu trữ dữ liệu được truyền giữa bộ xử lý và các thiết bị nhập/xuất (I/O)."},
+ {ch:"02", q:"Lệnh Jump (nhảy) trong xử lý lệnh có ý nghĩa gì? Cho ví dụ.", a:"Jump là lệnh làm thay đổi luồng thực thi chương trình, dẫn CPU đến một vị trí khác trong mã lệnh thay vì tiếp tục thực thi tuần tự. Ví dụ: nhảy vào một vòng lặp hoặc gọi một hàm con."},
+ {ch:"04", q:"Phương pháp truy cập bộ nhớ tuần tự (sequential access) là gì? Cho ví dụ thiết bị dùng kiểu này.", a:"Là cách truy cập dữ liệu theo thứ tự từ đầu đến cuối, không thể nhảy ngẫu nhiên đến vị trí bất kỳ. Ví dụ: băng từ (magnetic tape)."},
+ {ch:"04", q:"Phương pháp truy cập bộ nhớ trực tiếp (direct access) là gì? Cho ví dụ thiết bị dùng kiểu này.", a:"Cho phép di chuyển đến gần vùng chứa dữ liệu cần tìm rồi mới tìm tuần tự trong phạm vi nhỏ đó, nhanh hơn sequential access. Ví dụ: đĩa từ (đĩa cứng cơ)."},
+ {ch:"04", q:"Phương pháp truy cập bộ nhớ ngẫu nhiên (random access) là gì? Cho ví dụ thiết bị dùng kiểu này.", a:"Cho phép truy cập trực tiếp bất kỳ vị trí nào với thời gian truy cập như nhau, không phụ thuộc vị trí truy cập trước đó. Ví dụ: RAM."},
+ {ch:"04", q:"Phương pháp truy cập bộ nhớ kết hợp (associative access) là gì? Cho ví dụ thiết bị dùng kiểu này.", a:"Cho phép truy xuất dữ liệu dựa trên nội dung của dữ liệu thay vì địa chỉ cụ thể, cho phép so khớp song song nhiều vị trí. Ví dụ: bộ nhớ cache của CPU."},
+ {ch:"04", q:"Nêu các tham số đánh giá hiệu suất truy cập (performance) của bộ nhớ và ý nghĩa từng tham số.", a:"Latency (độ trễ): thời gian từ lúc yêu cầu đến lúc có dữ liệu. Bandwidth (băng thông): lượng dữ liệu truyền được trong một đơn vị thời gian. Throughput (thông lượng): số lượng yêu cầu xử lý được trong một khoảng thời gian. Access time (thời gian truy cập): tổng thời gian tìm và trả dữ liệu. CPI (chu kỳ/lệnh): số chu kỳ máy cần để thực hiện một lệnh, càng thấp càng nhanh."},
+ {ch:"04", q:"Với hệ thống hỗ trợ địa chỉ ảo, cache có thể đặt ở những vị trí nào?", a:"Cache có thể đặt ở 1 trong 2 vị trí: (1) giữa processor và MMU (Memory Management Unit), hoặc (2) giữa MMU và bộ nhớ chính."},
+ {ch:"04", q:"Mô tả thuật toán thay thế cache Random và đặc điểm của nó.", a:"Chọn ngẫu nhiên một dòng cache để thay thế. Đơn giản, không cần theo dõi lịch sử truy cập, nhưng các nghiên cứu mô phỏng cho thấy hiệu suất thấp hơn so với các phương pháp dựa trên mức độ sử dụng như LRU hay LFU."},
+ {ch:"05", q:"Mỗi ô nhớ (memory cell) có ba đường chức năng mang tính hiệu điện. Nêu tên và chức năng của mỗi đường.", a:"1) Đường địa chỉ (Address line): chọn ô nhớ cụ thể để đọc/ghi. 2) Đường dữ liệu (Data line): truyền dữ liệu vào hoặc ra khỏi ô nhớ. 3) Đường điều khiển (Control line): gửi tín hiệu xác định thao tác đọc hay ghi (Read/Write Enable)."},
+ {ch:"05", q:"Mô tả vắn tắt đặc điểm đọc/ghi/xóa của Flash memory.", a:"Đọc: đọc dữ liệu nhiều lần không làm thay đổi nội dung. Ghi: ghi mới hoặc ghi đè bằng cách xóa rồi viết lại theo block, có thể ghi nhiều lần trước khi cần xóa lại. Xóa: phải xóa theo block hoặc sector trước khi ghi lại, không xóa được từng byte riêng lẻ như EEPROM."},
+ {ch:"05", q:"Cho biết tên đầy đủ và đặc tính cơ bản của RDRAM.", a:"RDRAM = Rambus Dynamic Random-Access Memory — bộ nhớ động thiết kế theo công nghệ Rambus, dùng giao thức truyền dữ liệu tốc độ cao, cho băng thông lớn và tốc độ truy cập nhanh hơn SDRAM truyền thống."},
+ {ch:"07", q:"Trong các kiểu I/O command mà processor phát ra, kiểu 'Control' có chức năng gì?", a:"Kích hoạt thiết bị ngoại vi và ra lệnh cho nó biết cần phải làm gì."},
+ {ch:"07", q:"Trong các kiểu I/O command mà processor phát ra, kiểu 'Test' có chức năng gì?", a:"Kiểm tra trạng thái hoặc mức độ sẵn sàng của thiết bị I/O trước khi thực hiện thao tác đọc hoặc ghi dữ liệu."},
+ {ch:"07", q:"Trong các kiểu I/O command mà processor phát ra, kiểu 'Read' có chức năng gì?", a:"Đọc dữ liệu từ thiết bị nhập/xuất vào bộ nhớ của máy tính."},
+ {ch:"07", q:"Trong các kiểu I/O command mà processor phát ra, kiểu 'Write' có chức năng gì?", a:"Ghi dữ liệu từ bộ nhớ của máy tính ra thiết bị nhập/xuất."},
+ {ch:"07", q:"Trong cơ chế DMA, lệnh mà processor gửi đến DMA module chứa những thông tin gì?", a:"Địa chỉ nguồn, địa chỉ đích, độ dài khối dữ liệu cần truyền, hướng truyền (đọc/ghi), và chế độ hoạt động của quá trình truyền dữ liệu."},
 ];
 
 let state = {
@@ -614,7 +651,10 @@ function renderQuiz(){
         <div class="ctmt-title">// ${state.mode==="chapter" ? `Ôn chương ${state.chapter} — Câu ${state.idx+1}/${total}` : `Đề tổng hợp — Câu ${state.idx+1}/${total}`}</div>
         <div class="ctmt-h1">${q.type==="TN"?"Trắc nghiệm":"Tự luận"}</div>
       </div>
-      <div class="matrix-chip">1 điểm / câu</div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="matrix-chip">1 điểm / câu</div>
+        <button class="btn-home" id="quizHomeBtn" title="Về trang chủ">⌂ Trang chủ</button>
+      </div>
     </div>
     <div class="ctmt-body">
       <div class="qcard">
@@ -660,6 +700,16 @@ function bindQuizEvents(){
         render();
       };
     });
+  }
+
+  const homeBtn = document.getElementById('quizHomeBtn');
+  if(homeBtn){
+    homeBtn.onclick = ()=>{
+      const hasProgress = state.answers.some(a=>a.selected!==null && a.selected!=='') ;
+      if(hasProgress && !confirm('Thoát về trang chủ? Kết quả đề đang làm dở sẽ không được lưu.')) return;
+      state.screen="start";
+      render();
+    };
   }
 
   const checkBtn = document.getElementById('checkBtn');
