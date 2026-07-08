@@ -1,0 +1,753 @@
+<style>
+  :root{
+    --bg:#0b1220;
+    --bg2:#101a2e;
+    --panel:#141f38;
+    --line:#26365a;
+    --text:#dbe4f5;
+    --dim:#8296bd;
+    --amber:#f0a94e;
+    --cyan:#4fd1c5;
+    --red:#f0665f;
+    --green:#4fd17a;
+    --mono: 'JetBrains Mono', 'Courier New', monospace;
+    --sans: 'Inter', -apple-system, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  .ctmt-app{
+    background:
+      radial-gradient(circle at 15% 0%, rgba(79,209,197,0.08), transparent 45%),
+      radial-gradient(circle at 90% 100%, rgba(240,169,78,0.07), transparent 45%),
+      var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    border-radius:16px;
+    padding:0;
+    min-height:600px;
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  .ctmt-header{
+    padding:22px 28px 18px;
+    border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .ctmt-title{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:2.5px;
+    color:var(--cyan);
+    text-transform:uppercase;
+    margin-bottom:6px;
+  }
+  .ctmt-h1{
+    font-size:22px;
+    font-weight:700;
+    color:#fff;
+    letter-spacing:-0.3px;
+  }
+  .ctmt-sub{
+    color:var(--dim);
+    font-size:13px;
+    margin-top:4px;
+  }
+  .matrix-chip{
+    font-family:var(--mono);
+    font-size:12px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    padding:8px 14px;
+    border-radius:8px;
+    color:var(--amber);
+    white-space:nowrap;
+  }
+  .matrix-chip b{color:#fff;}
+  .ctmt-body{padding:24px 28px 28px;}
+
+  /* Start screen */
+  .start-grid{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:10px;
+    margin:18px 0 22px;
+  }
+  .ch-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:12px 10px;
+    text-align:center;
+    cursor:pointer;
+    transition:border-color .12s ease, transform .12s ease;
+  }
+  .ch-card:hover{border-color:var(--cyan); transform:translateY(-2px);}
+  .ch-card:active{transform:translateY(0);}
+  .ch-num{font-family:var(--mono);color:var(--cyan);font-size:11px;}
+  .ch-name{font-size:12px;color:var(--text);margin-top:4px;line-height:1.3;}
+  .ch-count{font-family:var(--mono);color:var(--dim);font-size:10px;margin-top:6px;}
+
+  .btn{
+    font-family:var(--sans);
+    font-weight:600;
+    font-size:14px;
+    padding:12px 22px;
+    border-radius:9px;
+    border:none;
+    cursor:pointer;
+    transition:transform .12s ease, filter .12s ease;
+  }
+  .btn:hover{filter:brightness(1.08);}
+  .btn:active{transform:scale(0.98);}
+  .btn-primary{background:linear-gradient(135deg,var(--cyan),#3ab5a8);color:#062018;}
+  .btn-ghost{background:transparent;border:1px solid var(--line);color:var(--text);}
+  .btn-amber{background:linear-gradient(135deg,var(--amber),#d68d31);color:#3a2200;}
+
+  /* Question card */
+  .qcard{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:20px 22px;
+    margin-bottom:16px;
+  }
+  .qmeta{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:10px;
+  }
+  .qtag{
+    font-family:var(--mono);
+    font-size:10.5px;
+    letter-spacing:1px;
+    padding:3px 9px;
+    border-radius:6px;
+    text-transform:uppercase;
+  }
+  .qtag.tn{background:rgba(79,209,197,0.15);color:var(--cyan);}
+  .qtag.tl{background:rgba(240,169,78,0.15);color:var(--amber);}
+  .qpoint{font-family:var(--mono);color:var(--dim);font-size:11px;}
+  .qtext{font-size:15px;line-height:1.55;color:#fff;margin-bottom:14px;}
+  .qchapter{font-family:var(--mono);font-size:10px;color:var(--dim);margin-bottom:8px;}
+
+  .opt{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    padding:10px 12px;
+    border:1px solid var(--line);
+    border-radius:8px;
+    margin-bottom:8px;
+    cursor:pointer;
+    font-size:13.5px;
+    line-height:1.4;
+    transition:border-color .12s ease, background .12s ease;
+  }
+  .opt:hover{border-color:var(--cyan);}
+  .opt.selected{border-color:var(--cyan);background:rgba(79,209,197,0.08);}
+  .opt.correct{border-color:var(--green);background:rgba(79,209,122,0.12);}
+  .opt.wrong{border-color:var(--red);background:rgba(240,102,95,0.12);}
+  .opt-letter{
+    font-family:var(--mono);
+    color:var(--dim);
+    font-weight:700;
+    flex-shrink:0;
+  }
+
+  textarea.tl-input{
+    width:100%;
+    min-height:70px;
+    background:#0d1626;
+    border:1px solid var(--line);
+    border-radius:8px;
+    color:var(--text);
+    font-family:var(--sans);
+    font-size:13.5px;
+    padding:10px 12px;
+    resize:vertical;
+  }
+  textarea.tl-input:focus{outline:none;border-color:var(--cyan);}
+
+  .answer-reveal{
+    margin-top:12px;
+    padding:12px 14px;
+    background:#0d1626;
+    border-left:3px solid var(--amber);
+    border-radius:0 8px 8px 0;
+    font-size:13.5px;
+    line-height:1.55;
+    color:#e8edf7;
+    display:none;
+  }
+  .answer-reveal.show{display:block;}
+  .answer-reveal .lbl{font-family:var(--mono);color:var(--amber);font-size:10.5px;letter-spacing:1px;margin-bottom:6px;text-transform:uppercase;}
+
+  .auto-suggest{margin-top:10px;}
+  .auto-suggest-bar{height:5px;background:var(--bg2);border-radius:3px;overflow:hidden;margin-bottom:6px;}
+  .auto-suggest-fill{height:100%;background:linear-gradient(90deg,var(--cyan),var(--amber));transition:width .4s ease;}
+  .auto-suggest-txt{font-size:12px;color:var(--dim);font-family:var(--mono);line-height:1.5;}
+  .self-grade{margin-top:10px;display:none;gap:8px;}
+  .self-grade.show{display:flex;}
+  .sg-btn{
+    flex:1;
+    font-family:var(--mono);
+    font-size:12px;
+    padding:8px;
+    border-radius:7px;
+    border:1px solid var(--line);
+    background:transparent;
+    color:var(--dim);
+    cursor:pointer;
+  }
+  .sg-btn.active-full{border-color:var(--green);color:var(--green);background:rgba(79,209,122,0.1);}
+  .sg-btn.active-half{border-color:var(--amber);color:var(--amber);background:rgba(240,169,78,0.1);}
+  .sg-btn.active-zero{border-color:var(--red);color:var(--red);background:rgba(240,102,95,0.1);}
+
+  .footer-bar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:20px;
+    gap:12px;
+  }
+  .progress-track{
+    flex:1;
+    height:6px;
+    background:var(--bg2);
+    border-radius:3px;
+    overflow:hidden;
+  }
+  .progress-fill{
+    height:100%;
+    background:linear-gradient(90deg,var(--cyan),var(--amber));
+    transition:width .3s ease;
+  }
+
+  .result-hero{
+    text-align:center;
+    padding:30px 10px 10px;
+  }
+  .result-score{
+    font-family:var(--mono);
+    font-size:56px;
+    font-weight:700;
+    background:linear-gradient(135deg,var(--cyan),var(--amber));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .result-label{color:var(--dim);font-size:13px;margin-top:4px;}
+  .result-breakdown{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin:20px 0;
+  }
+  .rb-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:14px 16px;
+  }
+  .rb-num{font-family:var(--mono);font-size:22px;font-weight:700;color:#fff;}
+  .rb-lbl{font-size:11.5px;color:var(--dim);margin-top:2px;}
+
+  @media (max-width:640px){
+    .start-grid{grid-template-columns:repeat(5,1fr);}
+    .ch-card{padding:8px 4px;}
+    .ch-name{display:none;}
+    .result-breakdown{grid-template-columns:1fr 1fr;}
+  }
+</style>
+
+<div class="ctmt-app" id="ctmtApp"></div>
+
+<script>
+(function(){
+
+const CHAPTERS = {
+  "01":"Overview",
+  "02":"Top Level View",
+  "04":"Cache Memory",
+  "05":"Internal Memory",
+  "07":"Input/Output"
+};
+
+// ---------- MCQ (TN) bank ----------
+const TN_BANK = [
+ {ch:"01", q:"Máy tính thế hệ thứ nhất (Generation 1) sử dụng linh kiện gì?", opts:["Bán dẫn (transistor)","Đèn chân không (Vacuum tube)","Mạch tích hợp (IC)","VLSI circuits"], correct:1},
+ {ch:"01", q:"Máy tính thế hệ thứ hai sử dụng linh kiện gì?", opts:["Bán dẫn (transistor)","Đèn chân không (Vacuum tube)","Mạch tích hợp (IC)","VLSI circuits"], correct:0},
+ {ch:"01", q:"Máy tính thế hệ thứ ba sử dụng linh kiện gì?", opts:["Bán dẫn (transistor)","Đèn chân không (Vacuum tube)","Mạch tích hợp (IC)","Vi xử lý đơn (microprocessor)"], correct:2},
+ {ch:"01", q:"Máy tính thế hệ thứ tư sử dụng công nghệ gì?", opts:["Đèn chân không","Mạch tích hợp (IC) cỡ nhỏ","VLSI circuits","Bán dẫn rời rạc"], correct:2},
+ {ch:"01", q:"Bộ điều khiển CU trong CPU nhận những tín hiệu nào để hoạt động?", opts:[
+    "Chỉ tín hiệu từ bộ nhớ ngoài",
+    "Lệnh từ thanh ghi lệnh, các cờ trạng thái từ ALU, xung đồng hồ",
+    "Chỉ địa chỉ từ Address Bus",
+    "Chỉ dữ liệu từ Data Bus"], correct:1},
+ {ch:"01", q:"Các thanh ghi (registers) trong CPU dùng để lưu gì?", opts:[
+    "Chỉ địa chỉ của thiết bị I/O",
+    "Chỉ nội dung của ROM",
+    "Lệnh và dữ liệu cho CPU xử lý",
+    "Chỉ tín hiệu ngắt"], correct:2},
+ {ch:"01", q:"Bộ đếm chương trình PC (Program Counter) dùng để làm gì?", opts:[
+    "Chứa địa chỉ ô nhớ lệnh kế tiếp",
+    "Chứa kết quả phép toán ALU",
+    "Chứa dữ liệu đang xử lý",
+    "Chứa địa chỉ thiết bị ngoại vi"], correct:0},
+ {ch:"01", q:"Nếu PC (program counter) = 152, điều này có nghĩa là gì?", opts:[
+    "Bộ nhớ có 152 ô nhớ",
+    "Vị trí hiện tại là 152",
+    "CPU đã thực hiện 152 lệnh",
+    "Có 152 thanh ghi"], correct:1},
+ {ch:"01", q:"Phát biểu nào sau đây đúng về mối quan hệ giữa tổ chức và kiến trúc máy tính?", opts:[
+    "Một kiến trúc chỉ có duy nhất một tổ chức máy tính",
+    "Một tổ chức máy tính có thể bao gồm nhiều model và nhiều kiến trúc khác nhau",
+    "Kiến trúc và tổ chức máy tính là một khái niệm giống hệt nhau",
+    "Tổ chức máy tính không liên quan đến kiến trúc"], correct:1},
+ {ch:"02", q:"Bus nội bộ (internal bus) trong CPU được nối với Bus hệ thống (system bus) qua đâu?", opts:[
+    "Trực tiếp không qua thành phần trung gian",
+    "Qua các thanh ghi tạm",
+    "Qua bộ nhớ ROM",
+    "Qua thiết bị I/O"], correct:1},
+ {ch:"02", q:"Trình tự xử lý thông tin cơ bản của máy tính điện tử là gì?", opts:[
+    "Xử lý -> Nhận -> Xuất",
+    "Nhận thông tin -> Xử lý thông tin -> Xuất thông tin",
+    "Xuất -> Nhận -> Xử lý",
+    "Nhận -> Lưu trữ -> Nhận lại"], correct:1},
+ {ch:"02", q:"Quá trình xử lý lệnh của một chip vi xử lý được thực hiện tuần tự theo các bước nào?", opts:[
+    "Fetch, Store",
+    "Giải mã lệnh, xử lý lệnh",
+    "Chỉ Execute",
+    "Chỉ Fetch"], correct:1},
+ {ch:"04", q:"Đối với các loại cache của CPU (L1, L2, L3), phát biểu nào sau đây đúng?", opts:[
+    "Càng xa CPU càng nhanh",
+    "Càng gần CPU càng nhanh",
+    "Tốc độ các cấp cache là như nhau",
+    "L3 luôn nhanh hơn L1"], correct:1},
+ {ch:"04", q:"RAM sử dụng phương thức truy xuất (access method) nào?", opts:["Sequential","Random","Direct","Associative"], correct:1},
+ {ch:"04", q:"Disk (ổ đĩa) sử dụng phương thức truy xuất nào?", opts:["Sequential","Random","Content-addressable","Broadcast"], correct:1},
+ {ch:"04", q:"Phát biểu nào sau đây đúng với direct mapping trong cache?", opts:[
+    "Một memory block có thể map lên bất kỳ cache line nào",
+    "Một memory block chỉ map lên 1 cache line duy nhất",
+    "Nhiều memory block không thể map vào cùng 1 line",
+    "Direct mapping không cần bit tag"], correct:1},
+ {ch:"04", q:"So với bộ nhớ chính, tốc độ truy cập của bộ nhớ đệm (cache) như thế nào?", opts:["Chậm hơn","Nhanh hơn","Bằng nhau","Không thể so sánh"], correct:1},
+ {ch:"05", q:"Bộ nhớ chính (main memory) của máy tính bao gồm những thành phần nào?", opts:["Chỉ RAM","Chỉ ROM","ROM và RAM","Cache và Disk"], correct:2},
+ {ch:"05", q:"Bộ nhớ RAM dùng để lưu trữ điều gì?", opts:[
+    "Chỉ lệnh khởi động hệ thống",
+    "Lệnh và dữ liệu của hệ thống và người dùng",
+    "Chỉ dữ liệu cố định không đổi",
+    "Chỉ chương trình BIOS"], correct:1},
+ {ch:"05", q:"Hệ thống nhớ (memory system) của máy tính bao gồm những gì?", opts:[
+    "Chỉ bộ nhớ trong",
+    "Chỉ bộ nhớ ngoài",
+    "Bộ nhớ trong và bộ nhớ ngoài",
+    "Chỉ cache và thanh ghi"], correct:2},
+ {ch:"07", q:"Hệ thống vào/ra (I/O) của máy tính KHÔNG bao gồm đồng thời nhóm thiết bị nào sau đây?", opts:[
+    "Bàn phím, chuột, màn hình",
+    "Máy in, modem, đĩa từ",
+    "ROM, RAM, các thanh ghi",
+    "Card mạng, sensor"], correct:2},
+];
+
+// ---------- Essay (TL) bank ----------
+const TL_BANK = [
+ {ch:"01", q:"Kiến trúc máy tính (computer architecture) là gì? Cho ví dụ.", a:"Kiến trúc máy tính là các thuộc tính liên quan đến lập trình hay tác động trực tiếp lên thực thi logic của chương trình. Ví dụ: tập lệnh, số bit biểu diễn dữ liệu, cơ chế I/O."},
+ {ch:"01", q:"Tổ chức máy tính (computer organization) là gì? Cho ví dụ.", a:"Là cách mô tả các đơn vị hoạt động và liên kết giữa chúng bên trong máy tính — nói cách khác là cách hiện thực một kiến trúc máy tính. Ví dụ: tín hiệu điều khiển, giao tiếp với ngoại vi, kỹ thuật bộ nhớ."},
+ {ch:"01", q:"Cấu trúc máy tính (computer structure) là gì?", a:"Là cách tổ chức và liên kết các thành phần chính của máy tính để thực hiện xử lý và lưu trữ thông tin."},
+ {ch:"01", q:"Nêu và mô tả ngắn gọn 4 chức năng chính của một máy tính.", a:"1) Nhập liệu (Input): nhận dữ liệu/lệnh từ người dùng hoặc thiết bị nhập. 2) Xử lý (Processing): CPU tính toán, xử lý logic để biến dữ liệu thô thành thông tin hữu ích. 3) Lưu trữ (Storage): RAM lưu tạm, ổ cứng/SSD lưu lâu dài. 4) Xuất liệu (Output): đưa kết quả ra màn hình, loa hoặc hệ thống khác."},
+ {ch:"01", q:"Nêu tên và mô tả ngắn gọn các thành phần cấu trúc chính của một processor.", a:"ALU (tính toán số học/logic), CU (điều khiển, giải mã và điều phối), Registers (lưu tạm dữ liệu/lệnh, gồm IR, PC, Accumulator), Instruction Decoder (giải mã lệnh), MMU (dịch địa chỉ logic sang vật lý), FPU (tính toán dấu phẩy động), Instruction Cache & Data Cache (tăng tốc truy xuất), Internal Bus (kết nối nội bộ CPU)."},
+ {ch:"01", q:"Thanh ghi lệnh IR (Instruction Register) dùng để làm gì?", a:"Lưu lệnh đang thi hành."},
+ {ch:"01", q:"Thanh ghi địa chỉ bộ nhớ MAR dùng để làm gì?", a:"Làm giao diện giữa CPU và Address Bus (chứa địa chỉ ô nhớ cần truy cập)."},
+ {ch:"01", q:"Thanh ghi đệm dữ liệu MBR dùng để làm gì?", a:"Làm giao diện giữa CPU và Data Bus (chứa dữ liệu trao đổi với bộ nhớ)."},
+ {ch:"02", q:"Stored-program concept là gì?", a:"Là nguyên lý cơ bản trong đó các lệnh (chương trình) được lưu trữ trong bộ nhớ máy tính, cho phép máy tính truy cập và thực thi lệnh một cách tuần tự."},
+ {ch:"02", q:"Nêu tên và chức năng 4 thành phần chính trong máy tính von Neumann.", a:"1) CPU: thực hiện lệnh chương trình. 2) Bộ nhớ: lưu dữ liệu và lệnh. 3) I/O: nhập dữ liệu vào, xuất kết quả ra. 4) Bus hệ thống: truyền dữ liệu giữa CPU, bộ nhớ và I/O."},
+ {ch:"02", q:"Trong máy tính von Neumann, chức năng của Memory Buffer Register (MBR) là gì?", a:"Chứa một từ để ghi vào bộ nhớ/gửi đến I/O, hoặc để nhận một từ từ bộ nhớ/từ I/O."},
+ {ch:"02", q:"Trong máy tính von Neumann, chức năng của Memory Address Register (MAR) là gì?", a:"Chỉ ra địa chỉ bộ nhớ của từ được ghi từ MBR hoặc đọc vào MBR."},
+ {ch:"02", q:"Nêu ba đặc điểm cơ bản của kiến trúc von Neumann.", a:"1) Dữ liệu và chỉ thị được lưu trong bộ nhớ có thể đọc/ghi. 2) Nội dung bộ nhớ được xác định bằng địa chỉ. 3) Thực thi các câu lệnh tuần tự."},
+ {ch:"02", q:"Mô tả các bước của một chu kỳ lệnh (Instruction cycle).", a:"1) Fetch: lấy lệnh từ bộ nhớ. 2) Decode: giải mã lệnh. 3) Execute: thực hiện thao tác được chỉ định. 4) Store: lưu kết quả (nếu có) vào bộ nhớ/thanh ghi."},
+ {ch:"02", q:"Máy tính có lệnh/dữ liệu 16 bit, 4 bit opcode, phần còn lại là địa chỉ toán hạng. Hỏi: số phép toán tối đa và không gian địa chỉ tối đa?", a:"4 bit opcode → tối đa 2^4 = 16 phép toán. Còn lại 12 bit địa chỉ → 2^12 = 4096 byte (4KB) không gian nhớ tối đa truy cập trực tiếp."},
+ {ch:"02", q:"Máy tính có lệnh/dữ liệu 32 bit, 4 bit opcode, phần còn lại là địa chỉ toán hạng. Hỏi: số phép toán tối đa và không gian địa chỉ tối đa?", a:"4 bit opcode → 16 phép toán. Còn lại 28 bit địa chỉ → 2^28 byte = 256 Megabyte không gian nhớ tối đa truy cập trực tiếp."},
+ {ch:"02", q:"Interrupts là gì?", a:"Là tín hiệu/sự kiện ngoài xảy ra bất ngờ khiến CPU phải tạm ngừng lệnh hiện tại để xử lý ưu tiên tác vụ khác — ví dụ sự kiện thiết bị ngoại vi, ngắt phần cứng, hoặc yêu cầu từ tiến trình phần mềm."},
+ {ch:"02", q:"Nêu tên và mô tả ngắn gọn các loại interrupt.", a:"1) Hardware Interrupt: sinh ra từ thiết bị ngoại vi (bàn phím, chuột...). 2) Software Interrupt: do chương trình tạo ra để gọi dịch vụ hệ điều hành. 3) Trap: sinh ra khi có lỗi thực thi (VD chia cho 0). 4) NMI: ngắt không thể vô hiệu hoá, dùng cho sự kiện nghiêm trọng."},
+ {ch:"02", q:"Mô tả các cách xử lý nhiều interrupt đồng thời (multiple interrupts).", a:"1) Priority Interrupts: xử lý theo mức ưu tiên. 2) Daisy Chaining: các thiết bị nối chuỗi, xử lý lần lượt. 3) Interrupt Vectoring: mỗi interrupt có vector trỏ đến địa chỉ service routine riêng. 4) Interrupt Masking: tạm chặn interrupt kém quan trọng khi đang xử lý interrupt quan trọng hơn."},
+ {ch:"02", q:"Nêu các kiểu truyền tải (transfer) trong cấu trúc liên kết giữa các thành phần máy tính.", a:"1) Serial: truyền từng bit tuần tự, chậm nhưng tiết kiệm. 2) Parallel: truyền song song nhiều đường dẫn, nhanh hơn. 3) Point-to-Point: kết nối trực tiếp hai thành phần, độ trễ thấp. 4) Multipoint: truyền từ một nguồn đến nhiều đích cùng lúc."},
+ {ch:"02", q:"System bus là gì? Có những loại bus nào khi phân loại theo chức năng?", a:"System bus là đường dẫn vật lý truyền dữ liệu, địa chỉ, tín hiệu điều khiển giữa các thành phần chính (CPU, RAM, I/O). Ba loại: Data Bus (truyền dữ liệu), Address Bus (truyền địa chỉ), Control Bus (truyền tín hiệu điều khiển/đồng bộ)."},
+ {ch:"02", q:"Multiplexed bus là gì? Nêu ưu nhược điểm.", a:"Là bus mà nhiều tín hiệu/dữ liệu được gộp chung, truyền qua cùng một đường vật lý. Ưu điểm: tiết kiệm chân kết nối, linh hoạt. Nhược điểm: tốc độ truyền chậm hơn, thiết kế/điều khiển phức tạp hơn."},
+ {ch:"04", q:"Cho biết nguyên lý hoạt động (truy cập) của cache.", a:"Cache chứa bản sao một phần nội dung bộ nhớ chính. Khi processor cần đọc một từ, nó kiểm tra có trong cache không: nếu có (hit) thì chuyển thẳng từ cache; nếu không (miss) thì một block bộ nhớ chính được đọc vào cache rồi chuyển sang processor."},
+ {ch:"04", q:"Vì sao khi ánh xạ bộ nhớ chính vào cache người ta dùng đơn vị 'line' thay vì 'block'?", a:"Để tránh nhầm lẫn giữa block bộ nhớ chính và một dòng cache; đồng thời cache line không chỉ chứa K word dữ liệu như block mà còn có thêm bit tag và bit control."},
+ {ch:"04", q:"Nêu tên và mô tả 3 phương pháp ánh xạ bộ nhớ chính vào cache.", a:"1) Direct mapping: mỗi block bộ nhớ chính map vào 1 dòng cache cố định. 2) Associative mapping: mỗi block có thể map vào bất kỳ dòng cache nào. 3) Set-Associative mapping: kết hợp cả hai phương pháp trên."},
+ {ch:"04", q:"Mô tả thuật toán thay thế cache LRU và đặc điểm của nó.", a:"LRU (Least Recently Used) thay thế khối ít được dùng gần đây nhất. Hiệu quả trong việc giữ khối có khả năng được dùng lại, nhưng phức tạp hơn FIFO vì cần theo dõi thời điểm truy cập, tốn thêm tài nguyên."},
+ {ch:"04", q:"Mô tả thuật toán thay thế cache FIFO và đặc điểm của nó.", a:"FIFO (First In First Out) thay thế dòng cache đã nằm trong cache lâu nhất, bất kể mức độ sử dụng gần đây, nên đơn giản nhưng có thể không tối ưu."},
+ {ch:"04", q:"Mô tả thuật toán thay thế cache LFU và đặc điểm của nó.", a:"LFU (Least Frequently Used) thay thế khối được truy cập ít nhất. Giữ lại khối dùng thường xuyên, nhưng cần đếm/theo dõi tần suất nên phức tạp hơn FIFO, tốn thêm tài nguyên."},
+ {ch:"05", q:"Nêu các thuộc tính của một ô nhớ (memory cell).", a:"1) Khả năng lưu trữ (1 bit 0/1). 2) Địa chỉ (mỗi ô có địa chỉ riêng). 3) Độ ổn định. 4) Độ trễ (latency). 5) Khả năng tái lập/ghi lại (writeability). 6) Độ bền (chịu được nhiều lần đọc/ghi)."},
+ {ch:"05", q:"Vì sao DRAM (dynamic RAM) có tên gọi như vậy?", a:"Vì DRAM lưu dữ liệu bằng tụ điện, cần được 'làm mới' (refresh) liên tục để không mất dữ liệu — từ 'dynamic' ám chỉ sự cần thiết phải refresh thường xuyên."},
+ {ch:"05", q:"Vì sao SRAM (static RAM) có tên gọi như vậy?", a:"Vì SRAM lưu dữ liệu bằng flip-flop, không cần refresh định kỳ để giữ trạng thái — từ 'static' ám chỉ dữ liệu được giữ nguyên mà không cần làm mới."},
+ {ch:"05", q:"So sánh DRAM và SRAM về tốc độ, giá cả, mật độ và cấu trúc.", a:"Tốc độ: SRAM nhanh hơn DRAM. Giá: SRAM đắt hơn. Mật độ: SRAM có mật độ thấp hơn (chiếm nhiều diện tích hơn cho cùng dung lượng). Cấu trúc: DRAM cell nhỏ và đơn giản hơn nhưng cần mạch refresh, còn SRAM không cần refresh."},
+ {ch:"05", q:"Nêu đặc điểm đọc/ghi/xóa của EPROM.", a:"Đọc: đọc nhiều lần không đổi nội dung. Ghi: lập trình bằng thiết bị đặc biệt với điện áp cao. Xóa: xóa toàn bộ bằng tia cực tím (UV) rồi lập trình lại."},
+ {ch:"05", q:"Nêu đặc điểm đọc/ghi/xóa của EEPROM.", a:"Đọc: đọc nhiều lần không đổi nội dung. Ghi: lập trình lại bằng điện áp cao. Xóa: xóa được từng byte bằng điện áp cao, không cần tia UV như EPROM."},
+ {ch:"05", q:"Nêu ba ứng dụng của ROM.", a:"1) Lưu trữ chương trình khởi động (Bootstrap Program). 2) Lưu trữ các thông tin cố định. 3) Bảo vệ phần mềm."},
+ {ch:"05", q:"SDRAM là viết tắt của gì? Nêu đặc tính cơ bản.", a:"SDRAM = Synchronous Dynamic Random Access Memory — bộ nhớ động đồng bộ với xung đồng hồ hệ thống, tốc độ cao, dung lượng lớn, dùng phổ biến trong máy tính hiện đại."},
+ {ch:"05", q:"DDR-SDRAM là viết tắt của gì? Nêu đặc tính cơ bản.", a:"DDR-SDRAM = Double Data Rate Synchronous Dynamic RAM — truyền dữ liệu ở cả cạnh lên và cạnh xuống của xung đồng hồ, cải thiện hiệu suất so với SDRAM thường."},
+ {ch:"07", q:"Mô tả kỹ thuật I/O 'Programmed I/O'.", a:"Là kỹ thuật nhập/xuất xảy ra dưới sự điều khiển trực tiếp và liên tục của chương trình yêu cầu thao tác I/O — processor phải liên tục kiểm tra trạng thái, gây tốn thời gian chờ."},
+ {ch:"07", q:"Mô tả kỹ thuật I/O 'Interrupt-driven I/O'.", a:"Chương trình phát lệnh I/O rồi tiếp tục thực thi công việc khác cho đến khi bị ngắt (interrupt) bởi tín hiệu phần cứng báo I/O đã hoàn tất."},
+ {ch:"07", q:"Mô tả kỹ thuật I/O 'DMA (Direct Memory Access)'.", a:"Là cơ chế trong đó một bộ xử lý chuyên biệt (DMA controller) đảm nhận việc di chuyển khối dữ liệu lớn giữa bộ nhớ và thiết bị I/O mà không cần processor chính can thiệp trực tiếp, giúp giảm tải cho CPU."},
+ {ch:"07", q:"Nêu hai chức năng chính của một I/O module.", a:"1) Giao tiếp với processor và bộ nhớ qua system bus. 2) Giao tiếp với một hay nhiều thiết bị ngoại vi để điều khiển dữ liệu."},
+ {ch:"07", q:"Nêu cách phân loại thiết bị ngoại vi theo chức năng.", a:"1) Human readable: phục vụ giao tiếp người-máy (màn hình, bàn phím, máy in). 2) Machine readable: giao tiếp với thiết bị khác (đĩa từ, sensor). 3) Communication: giao tiếp với thiết bị ở xa (modem, NIC)."},
+ {ch:"07", q:"Nêu nhược điểm của kỹ thuật Programmed I/O.", a:"Processor phải chờ quá lâu và liên tục lặp lại việc kiểm tra trạng thái của I/O module, làm giảm hiệu suất hệ thống."},
+ {ch:"07", q:"Nêu ưu và nhược điểm của Interrupt-driven I/O.", a:"Ưu điểm: hiệu quả hơn Programmed I/O vì giảm thời gian chờ. Nhược điểm: vẫn tốn nhiều thời gian CPU vì mỗi từ dữ liệu vẫn phải đi qua processor giữa bộ nhớ và I/O module."},
+];
+
+let state = {
+  screen:"start",
+  mode:"random", // "random" | "chapter"
+  chapter:null,
+  exam:[],
+  idx:0,
+  answers:[], // {selected, grade}
+  revealed:false
+};
+
+// Vietnamese stopwords to ignore when auto-grading essay answers
+const STOPWORDS = new Set(["và","của","là","các","một","có","để","trong","cho","khi","này","với","hay","hoặc","được","như","từ","nào","gì","nên","vì","do","bởi","nếu","thì","sẽ","đã","đang","không","cần","số","ra","vào","qua","theo","về","trên","dưới","giữa","mà","nó","chỉ","còn","cũng","rất","hơn","bao","gồm","kể","làm","dùng","sử","dụng"]);
+
+function keywordsOf(text){
+  return text
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s]/gu," ")
+    .split(/\s+/)
+    .filter(w=>w.length>=3 && !STOPWORDS.has(w));
+}
+
+// returns {ratio, hint, score} suggested grade based on keyword overlap
+function suggestGrade(userText, modelAnswer){
+  if(!userText || !userText.trim()) return null;
+  const modelWords = [...new Set(keywordsOf(modelAnswer))];
+  if(modelWords.length===0) return null;
+  const userWords = new Set(keywordsOf(userText));
+  let hit=0;
+  modelWords.forEach(w=>{ if(userWords.has(w)) hit++; });
+  const ratio = hit/modelWords.length;
+  let hint, score;
+  if(ratio>=0.45){ hint="Trùng khá nhiều ý chính — có thể đạt gần trọn điểm"; score=1; }
+  else if(ratio>=0.2){ hint="Trùng một phần ý — có thể đạt nửa điểm"; score=0.5; }
+  else { hint="Còn thiếu khá nhiều ý chính so với đáp án mẫu"; score=0; }
+  return {ratio, hint, score};
+}
+
+function shuffle(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+function buildExam(){
+  const chapKeys = Object.keys(CHAPTERS);
+  // pick 5 TN spread across chapters, 5 TL spread across chapters
+  function pickSpread(bank, n){
+    const byChap = {};
+    chapKeys.forEach(c=>byChap[c]=shuffle(bank.filter(x=>x.ch===c)));
+    let picks=[];
+    let ci=0;
+    while(picks.length<n){
+      let progressed=false;
+      for(const c of chapKeys){
+        if(picks.length>=n) break;
+        if(byChap[c].length){ picks.push(byChap[c].shift()); progressed=true; }
+      }
+      if(!progressed) break;
+    }
+    return shuffle(picks).slice(0,n);
+  }
+  const tn = pickSpread(TN_BANK,5).map(q=>{
+    // shuffle options while tracking correct
+    const withIdx = q.opts.map((o,i)=>({o,correct:i===q.correct}));
+    const shuffled = shuffle(withIdx);
+    return {type:"TN", ch:q.ch, q:q.q, opts:shuffled.map(x=>x.o), correctIndex:shuffled.findIndex(x=>x.correct)};
+  });
+  const tl = pickSpread(TL_BANK,5).map(q=>({type:"TL", ch:q.ch, q:q.q, a:q.a}));
+  return shuffle([...tn,...tl]).map((q,i)=>({...q,order:i}));
+  // Actually keep TN/TL order relatively natural but random overall is fine
+}
+
+function buildChapterExam(chapKey){
+  const tn = shuffle(TN_BANK.filter(q=>q.ch===chapKey)).map(q=>{
+    const withIdx = q.opts.map((o,i)=>({o,correct:i===q.correct}));
+    const shuffled = shuffle(withIdx);
+    return {type:"TN", ch:q.ch, q:q.q, opts:shuffled.map(x=>x.o), correctIndex:shuffled.findIndex(x=>x.correct)};
+  });
+  const tl = shuffle(TL_BANK.filter(q=>q.ch===chapKey)).map(q=>({type:"TL", ch:q.ch, q:q.q, a:q.a}));
+  return shuffle([...tn,...tl]);
+}
+
+function startExam(){
+  state.mode="random";
+  state.chapter=null;
+  state.exam = buildExam();
+  state.idx = 0;
+  state.answers = state.exam.map(()=>({selected:null, grade:null}));
+  state.screen="quiz";
+  state.revealed=false;
+  render();
+}
+
+function startChapterExam(chapKey){
+  state.mode="chapter";
+  state.chapter=chapKey;
+  state.exam = buildChapterExam(chapKey);
+  state.idx = 0;
+  state.answers = state.exam.map(()=>({selected:null, grade:null}));
+  state.screen="quiz";
+  state.revealed=false;
+  render();
+}
+
+function render(){
+  const root = document.getElementById('ctmtApp');
+  if(state.screen==="start"){
+    root.innerHTML = renderStart();
+    document.getElementById('startBtn').onclick = startExam;
+    document.querySelectorAll('.ch-card').forEach(el=>{
+      el.onclick = ()=> startChapterExam(el.dataset.ch);
+    });
+  } else if(state.screen==="quiz"){
+    root.innerHTML = renderQuiz();
+    bindQuizEvents();
+  } else if(state.screen==="result"){
+    root.innerHTML = renderResult();
+    document.getElementById('retryBtn').onclick = ()=>{
+      if(state.mode==="chapter") startChapterExam(state.chapter);
+      else startExam();
+    };
+    document.getElementById('homeBtn').onclick = ()=>{state.screen="start"; render();};
+  }
+}
+
+function renderStart(){
+  let cards = Object.keys(CHAPTERS).map(c=>{
+    const nTN = TN_BANK.filter(x=>x.ch===c).length;
+    const nTL = TL_BANK.filter(x=>x.ch===c).length;
+    return `<div class="ch-card" data-ch="${c}" title="Bấm để ôn riêng chương này">
+      <div class="ch-num">CH.${c}</div>
+      <div class="ch-name">${CHAPTERS[c]}</div>
+      <div class="ch-count">${nTN}TN · ${nTL}TL</div>
+    </div>`;
+  }).join('');
+
+  return `
+    <div class="ctmt-header">
+      <div>
+        <div class="ctmt-title">// CTMT — Ôn thi</div>
+        <div class="ctmt-h1">Luyện đề Computer Architecture</div>
+        <div class="ctmt-sub">5 chương · ngân hàng ${TN_BANK.length} câu TN + ${TL_BANK.length} câu TL</div>
+      </div>
+      <div class="matrix-chip">Ma trận: <b>5 TN</b> × 1đ + <b>5 TL</b> × 1đ = <b>10đ</b></div>
+    </div>
+    <div class="ctmt-body">
+      <div class="start-grid">${cards}</div>
+      <p style="color:var(--dim);font-size:13px;line-height:1.6;max-width:560px;">
+        Bấm vào một <b style="color:var(--cyan);">thẻ chương</b> ở trên để ôn riêng toàn bộ câu hỏi
+        của chương đó — hợp khi muốn học từng chương một trong lúc còn thời gian.
+        Hoặc bấm nút bên dưới để làm một <b style="color:var(--amber);">đề thi thử tổng hợp</b>
+        (5 TN + 5 TL, rải đều 5 chương) giống cấu trúc đề thi thật.
+        Trắc nghiệm chấm tự động; tự luận có <b>gợi ý điểm tự động</b> dựa trên từ khóa
+        trùng khớp với đáp án mẫu, rồi bạn tự chốt điểm.
+      </p>
+      <button class="btn btn-primary" id="startBtn" style="margin-top:8px;">Làm đề thi thử tổng hợp →</button>
+    </div>
+  `;
+}
+
+function renderQuiz(){
+  const q = state.exam[state.idx];
+  const ans = state.answers[state.idx];
+  const total = state.exam.length;
+  const progressPct = Math.round(((state.idx)/total)*100);
+
+  let body = "";
+  if(q.type==="TN"){
+    body = q.opts.map((opt,i)=>{
+      let cls = "opt";
+      if(state.revealed){
+        if(i===q.correctIndex) cls+=" correct";
+        else if(i===ans.selected) cls+=" wrong";
+      } else if(ans.selected===i){
+        cls+=" selected";
+      }
+      return `<div class="${cls}" data-i="${i}">
+        <span class="opt-letter">${String.fromCharCode(65+i)}.</span>
+        <span>${opt}</span>
+      </div>`;
+    }).join('');
+  } else {
+    const suggestion = state.revealed ? suggestGrade(ans.selected, q.a) : null;
+    body = `
+      <textarea class="tl-input" id="tlInput" placeholder="Gõ nhanh ý chính bạn nhớ được, hoặc bỏ trống rồi xem đáp án..." ${state.revealed?'disabled':''}>${ans.selected||''}</textarea>
+      <div class="answer-reveal ${state.revealed?'show':''}">
+        <div class="lbl">Đáp án mẫu</div>
+        ${q.a}
+      </div>
+      ${suggestion ? `
+      <div class="auto-suggest">
+        <div class="auto-suggest-bar"><div class="auto-suggest-fill" style="width:${Math.round(suggestion.ratio*100)}%"></div></div>
+        <div class="auto-suggest-txt">🤖 Gợi ý tự động (~${Math.round(suggestion.ratio*100)}% từ khóa trùng khớp): ${suggestion.hint}</div>
+      </div>` : ''}
+      <div class="self-grade ${state.revealed?'show':''}">
+        <button class="sg-btn ${ans.grade===1?'active-full':''}" data-grade="1">✓ Đúng (1đ)</button>
+        <button class="sg-btn ${ans.grade===0.5?'active-half':''}" data-grade="0.5">~ Gần đúng (0.5đ)</button>
+        <button class="sg-btn ${ans.grade===0?'active-zero':''}" data-grade="0">✗ Sai (0đ)</button>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="ctmt-header">
+      <div>
+        <div class="ctmt-title">// ${state.mode==="chapter" ? `Ôn chương ${state.chapter} — Câu ${state.idx+1}/${total}` : `Đề tổng hợp — Câu ${state.idx+1}/${total}`}</div>
+        <div class="ctmt-h1">${q.type==="TN"?"Trắc nghiệm":"Tự luận"}</div>
+      </div>
+      <div class="matrix-chip">1 điểm / câu</div>
+    </div>
+    <div class="ctmt-body">
+      <div class="qcard">
+        <div class="qmeta">
+          <span class="qtag ${q.type.toLowerCase()}">${q.type}</span>
+          <span class="qpoint">Chương ${q.ch} — ${CHAPTERS[q.ch]}</span>
+        </div>
+        <div class="qtext">${q.q}</div>
+        ${body}
+      </div>
+      <div class="footer-bar">
+        <div class="progress-track"><div class="progress-fill" style="width:${progressPct}%"></div></div>
+        ${state.revealed
+          ? `<button class="btn btn-primary" id="nextBtn">${state.idx===total-1?'Xem kết quả':'Câu tiếp →'}</button>`
+          : (q.type==="TN"
+              ? `<button class="btn btn-ghost" id="checkBtn" ${ans.selected===null?'disabled style="opacity:.4;cursor:not-allowed;"':''}>Kiểm tra</button>`
+              : `<button class="btn btn-ghost" id="checkBtn">Xem đáp án</button>`)
+        }
+      </div>
+    </div>
+  `;
+}
+
+function bindQuizEvents(){
+  const q = state.exam[state.idx];
+  const ans = state.answers[state.idx];
+
+  if(q.type==="TN" && !state.revealed){
+    document.querySelectorAll('.opt').forEach(el=>{
+      el.onclick = ()=>{
+        ans.selected = parseInt(el.dataset.i);
+        render();
+      };
+    });
+  }
+
+  if(q.type==="TL"){
+    const ta = document.getElementById('tlInput');
+    if(ta) ta.oninput = ()=>{ ans.selected = ta.value; };
+    document.querySelectorAll('.sg-btn').forEach(el=>{
+      el.onclick = ()=>{
+        ans.grade = parseFloat(el.dataset.grade);
+        render();
+      };
+    });
+  }
+
+  const checkBtn = document.getElementById('checkBtn');
+  if(checkBtn){
+    checkBtn.onclick = ()=>{
+      state.revealed = true;
+      if(q.type==="TL" && ans.grade===null){
+        const s = suggestGrade(ans.selected, q.a);
+        if(s) ans.grade = s.score; // pre-fill suggestion, user can still override
+      }
+      render();
+    };
+  }
+
+  const nextBtn = document.getElementById('nextBtn');
+  if(nextBtn){
+    nextBtn.onclick = ()=>{
+      if(state.idx===state.exam.length-1){
+        state.screen="result";
+      } else {
+        state.idx++;
+        state.revealed=false;
+      }
+      render();
+    };
+  }
+}
+
+function renderResult(){
+  let score=0, tnCorrect=0, tnTotal=0, tlScore=0, tlTotal=0;
+  const byChap={};
+  Object.keys(CHAPTERS).forEach(c=>byChap[c]={got:0,max:0});
+
+  state.exam.forEach((q,i)=>{
+    const ans = state.answers[i];
+    byChap[q.ch].max += 1;
+    if(q.type==="TN"){
+      tnTotal++;
+      if(ans.selected===q.correctIndex){ score+=1; tnCorrect++; byChap[q.ch].got+=1; }
+    } else {
+      tlTotal++;
+      const g = ans.grade||0;
+      score+=g; tlScore+=g; byChap[q.ch].got+=g;
+    }
+  });
+
+  const chapRows = Object.keys(CHAPTERS).map(c=>{
+    const b=byChap[c];
+    if(b.max===0) return '';
+    return `<div class="rb-card">
+      <div class="rb-num">${b.got}/${b.max}</div>
+      <div class="rb-lbl">Chương ${c} — ${CHAPTERS[c]}</div>
+    </div>`;
+  }).join('');
+
+  const total = state.exam.length;
+  const pct = total>0 ? score/total : 0;
+  let msg;
+  if(pct>=0.9) msg="Xuất sắc — gần như trọn vẹn kiến thức!";
+  else if(pct>=0.7) msg="Khá tốt, ôn thêm vài chỗ hổng là chắc điểm.";
+  else if(pct>=0.5) msg="Tạm ổn, nên làm lại đề để lấp phần yếu.";
+  else msg="Cần ôn lại kỹ hơn — làm thêm 1-2 đề nữa nhé.";
+
+  const titleLine = state.mode==="chapter"
+    ? `Chương ${state.chapter} — ${CHAPTERS[state.chapter]}`
+    : "Đề thi thử tổng hợp";
+
+  return `
+    <div class="ctmt-header">
+      <div>
+        <div class="ctmt-title">// Kết quả</div>
+        <div class="ctmt-h1">${titleLine}</div>
+      </div>
+    </div>
+    <div class="ctmt-body">
+      <div class="result-hero">
+        <div class="result-score">${score.toFixed(1)}<span style="font-size:22px;color:var(--dim);">/${total}</span></div>
+        <div class="result-label">${msg}</div>
+      </div>
+      <div class="result-breakdown">${chapRows}</div>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:6px;">
+        <button class="btn btn-primary" id="retryBtn">Làm đề mới</button>
+        <button class="btn btn-ghost" id="homeBtn">Về trang chủ</button>
+      </div>
+    </div>
+  `;
+}
+
+render();
+})();
+</script>
